@@ -9,10 +9,22 @@
 :root{color-scheme:dark;--bg:#090b12;--panel:#111521;--panel2:#171d2b;--line:#252d3e;--muted:#8993a7;--text:#f5f7fb;--accent:#9b7cff;--accent2:#5eead4;--danger:#ff718d}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#080a10;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-body{min-height:100dvh;display:grid;place-items:center;padding:12px;background:radial-gradient(ellipse at 50% 0%,#20203a 0,#0b0d15 48%,#07080d 100%)}
+body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 50% 30%,#16213e,#0a0a12 70%);overflow:hidden}
 button,input{font:inherit}
 button{color:inherit;cursor:pointer}
-.phone{width:min(100%,390px);height:min(844px,calc(100dvh - 24px));aspect-ratio:390/844;min-height:560px;max-height:844px;position:relative;overflow:hidden;border:1px solid #30384a;border-radius:34px;background:var(--bg);box-shadow:0 30px 100px #000a,0 0 0 6px #11141d;display:flex;flex-direction:column}
+.glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(150,150,160,.25),transparent 70%);filter:blur(60px);animation:pulse 6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
+.phone{position:relative;width:330px;height:670px;flex:none;background:linear-gradient(145deg,#3a3a3c,#1c1c1e);border-radius:52px;padding:14px;box-shadow:0 0 0 2px #4a4a4c,0 30px 80px rgba(0,0,0,.8),inset 0 1px 2px rgba(255,255,255,.25);animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.phone:before{content:"";position:absolute;right:-3px;top:160px;width:3px;height:90px;background:linear-gradient(#5a5a5c,#2c2c2e);border-radius:2px}
+.phone:after{content:"";position:absolute;left:-3px;top:140px;width:3px;height:50px;background:linear-gradient(#5a5a5c,#2c2c2e);border-radius:2px;box-shadow:0 65px 0 #3a3a3c}
+.screen{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;background:linear-gradient(160deg,#4a4a4e,#38383c);display:flex;flex-direction:column}
+.island{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:100px;height:28px;background:#000;border-radius:20px;z-index:3;box-shadow:inset 0 0 4px rgba(255,255,255,.08);transition:width .4s ease,height .4s ease}
+.island:hover{width:150px;height:34px}
+.island:after{content:"";position:absolute;right:10px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2a2a4a,#000 65%);box-shadow:inset 0 0 2px rgba(80,80,160,.6)}
+.reflection{position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.08) 42%,rgba(255,255,255,.02) 50%,transparent 60%);pointer-events:none}
+.home-bar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:130px;height:5px;background:rgba(255,255,255,.7);border-radius:3px;z-index:3;opacity:.8;pointer-events:none}
+.noise{position:absolute;inset:0;z-index:2;opacity:.05;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27/%3E%3C/filter%3E%3Crect width=%27100%27 height=%27100%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")}
 .status{height:34px;flex:none;padding:9px 22px 0;display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#dce2f1;letter-spacing:.2px}
 .status-right{display:flex;gap:6px;align-items:center}
 .topbar{padding:12px 18px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -52,8 +64,8 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.8px;margin:7px 0 5px}
 .modal-back{position:absolute;inset:0;z-index:10;background:#000b;display:none;align-items:flex-end;padding:12px}.modal-back.show{display:flex}.sheet{width:100%;border:1px solid #384158;border-radius:22px;background:#151b28;padding:17px;box-shadow:0 10px 50px #0009;animation:rise .2s ease}.sheet-top{display:flex;justify-content:space-between;align-items:center}.sheet h2{font-size:17px;margin:0}.x{border:0;background:#252d3e;border-radius:9px;width:30px;height:30px}.sheet-art{height:140px;border-radius:15px;margin:14px 0;display:grid;place-items:center;font-size:65px;background:radial-gradient(circle,#51447f,#222139)}.sheet p{font-size:11px;line-height:1.5;color:#aab3c5}.sheet-price{font-size:21px;font-weight:850;margin:12px 0}.wide{width:100%;padding:12px;border:0;border-radius:12px;background:linear-gradient(110deg,#9c83ff,#7861dc);font-weight:800;font-size:12px}
 .toast{position:absolute;z-index:20;left:50%;bottom:78px;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#e9e5ff;color:#211a38;border-radius:12px;padding:10px 14px;font-size:11px;font-weight:750;white-space:nowrap;transition:.2s}.toast.show{opacity:1;transform:translate(-50%,0)}
 @keyframes rise{from{transform:translateY(20px);opacity:.5}to{transform:none;opacity:1}}
-@media(max-height:620px){.phone{min-height:0;height:calc(100dvh - 12px);border-radius:24px}.status{height:27px}.topbar{padding-top:7px;padding-bottom:8px}.hero{padding:12px;margin-bottom:10px}.art{height:88px}}
-@media(min-width:600px){.phone{height:min(844px,calc(100dvh - 40px))}}
+@media(max-height:620px){.status{height:27px}.topbar{padding-top:7px;padding-bottom:8px}.hero{padding:12px;margin-bottom:10px}.art{height:88px}}
+
 
 /* TONVERSE phone home screen */
 .phone.home-mode .topbar,.phone.home-mode main,.phone.home-mode .bottom{display:none}
@@ -79,7 +91,12 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.8px;margin:7px 0 5px}
 </style>
 </head>
 <body>
+<div class="glow"></div>
 <div class="phone home-mode">
+  <div class="screen">
+    <div class="noise"></div>
+    <div class="reflection"></div>
+    <div class="island"></div>
   <div class="status"><span>9:41</span><span class="status-right">● <span>◖</span> ▰</span></div>
   <section class="home-screen" id="home-screen">
     <div class="home-date">ПОНЕДЕЛЬНИК, 30 НОЯБРЯ</div>
@@ -140,6 +157,8 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.8px;margin:7px 0 5px}
   </nav>
   <div class="modal-back" id="modal"><div class="sheet"><div class="sheet-top"><h2 id="modalTitle">NFT</h2><button class="x" id="closeModal">✕</button></div><div class="sheet-art" id="modalArt">💎</div><div class="eyebrow" id="modalCollection">COLLECTION</div><p id="modalDesc"></p><div class="sheet-price" id="modalPrice"></div><button class="wide" id="confirmBuy">Купить в демо</button></div></div>
   <div class="toast" id="toast"></div>
+    <div class="home-bar"></div>
+  </div>
 </div>
 <script>
 const items=[
