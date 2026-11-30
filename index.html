@@ -9,28 +9,26 @@
 :root{color-scheme:dark;--bg:#090b12;--panel:#111521;--panel2:#171d2b;--line:#252d3e;--muted:#8993a7;--text:#f5f7fb;--accent:#9b7cff;--accent2:#5eead4;--danger:#ff718d}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#080a10;color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
-body{min-height:100vh;display:flex;justify-content:center;align-items:center;background:radial-gradient(circle at 50% 30%,#16213e,#0a0a12 70%);overflow:hidden}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden}
 button,input{font:inherit}
 button{color:inherit;cursor:pointer}
-.glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(150,150,160,.25),transparent 70%);filter:blur(60px);animation:pulse 6s ease-in-out infinite}
-@keyframes pulse{0%,100%{opacity:.6;transform:scale(1)}50%{opacity:1;transform:scale(1.15)}}
-.phone{position:relative;width:330px;height:670px;flex:none;background:linear-gradient(145deg,#3a3a3c,#1c1c1e);border-radius:52px;padding:14px;box-shadow:0 0 0 2px #4a4a4c,0 30px 80px rgba(0,0,0,.8),inset 0 1px 2px rgba(255,255,255,.25);animation:float 5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
-.phone:before{content:"";position:absolute;right:-3px;top:160px;width:3px;height:90px;background:linear-gradient(#5a5a5c,#2c2c2e);border-radius:2px}
-.phone:after{content:"";position:absolute;left:-3px;top:140px;width:3px;height:50px;background:linear-gradient(#5a5a5c,#2c2c2e);border-radius:2px;box-shadow:0 65px 0 #3a3a3c}
-.screen{position:relative;width:100%;height:100%;border-radius:40px;overflow:hidden;background:linear-gradient(160deg,#4a4a4e,#38383c);display:flex;flex-direction:column}
-.island{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:100px;height:28px;background:#000;border-radius:20px;z-index:3;box-shadow:inset 0 0 4px rgba(255,255,255,.08);transition:width .4s ease,height .4s ease}
-.island:hover{width:150px;height:34px}
-.island:after{content:"";position:absolute;right:10px;top:50%;transform:translateY(-50%);width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2a2a4a,#000 65%);box-shadow:inset 0 0 2px rgba(80,80,160,.6)}
-.reflection{position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.08) 42%,rgba(255,255,255,.02) 50%,transparent 60%);pointer-events:none}
-.home-bar{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:130px;height:5px;background:rgba(255,255,255,.7);border-radius:3px;z-index:3;opacity:.8;pointer-events:none}
-.noise{position:absolute;inset:0;z-index:2;opacity:.05;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27100%27 height=%27100%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.9%27/%3E%3C/filter%3E%3Crect width=%27100%27 height=%27100%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")}
-.status{height:34px;flex:none;padding:9px 22px 0;display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#dce2f1;letter-spacing:.2px}
+50%{opacity:1;transform:scale(1.15)}}
+.phone{position:relative;width:285px;height:630px;flex:none;overflow:hidden;border-radius:42px;background:#a9cbe0;box-shadow:0 20px 65px rgba(0,0,0,.55);display:flex;flex-direction:column}
+.band{position:absolute;left:0;width:100%;box-shadow:0 6px 14px rgba(20,50,80,.35),inset 0 2px 3px rgba(255,255,255,.5);pointer-events:none;z-index:0}
+.b1{top:0;height:33%;background:linear-gradient(160deg,#cfe4f0,#a9cbe0);box-shadow:none}
+.wall-pill{position:absolute;top:-10%;right:3%;width:36%;height:40%;background:linear-gradient(180deg,#b9d6e8,#9cc0d8);border-radius:0 0 60px 60px;box-shadow:-4px 6px 14px rgba(20,50,80,.3),inset 2px -2px 4px rgba(255,255,255,.4);pointer-events:none;z-index:0}
+.b2{top:33%;height:17%;background:linear-gradient(180deg,#5f8aa8,#4d7794);border-radius:0 60px 60px 0;width:94%}
+.b3{top:50%;height:15%;background:linear-gradient(180deg,#a5c8de,#8fb6d0);border-radius:60px 0 0 60px;left:6%;width:94%}
+.b4{top:65%;height:17%;background:linear-gradient(180deg,#4f7a97,#3f6580);border-radius:0 60px 60px 0;width:94%}
+.b5{top:82%;height:18%;background:linear-gradient(180deg,#7aa6c2,#5f8eac);border-radius:60px 0 0 0;left:6%;width:94%}
+50%{transform:translateY(-14px)}}
+.island{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:96px;height:28px;background:#000;border-radius:16px;z-index:10}
+.status{height:34px;flex:none;padding:9px 22px 0;display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#183247;letter-spacing:.2px;position:relative;z-index:1}
 .status-right{display:flex;gap:6px;align-items:center}
-.topbar{padding:12px 18px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topbar{position:relative;z-index:1;padding:12px 10px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{font-size:23px;font-weight:900;letter-spacing:-1.2px}.brand span{color:var(--accent)}
 .network{font-size:10px;color:#a9b3c8;border:1px solid var(--line);background:#111623;padding:6px 9px;border-radius:20px}
-main{flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding:0 16px 18px}main::-webkit-scrollbar{display:none}
+main{position:relative;z-index:1;flex:1;min-height:0;overflow:auto;scrollbar-width:none;padding:0 16px 18px}main::-webkit-scrollbar{display:none}
 .page{display:none;animation:appear .18s ease}.page.active{display:block}
 @keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
 .eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);font-weight:800}
@@ -55,7 +53,7 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.8px;margin:7px 0 5px}
 .nft-meta{font-size:10px;color:var(--muted);display:flex;justify-content:space-between;gap:4px}.nft-price{font-size:13px;font-weight:800;margin:9px 1px;color:#d9d0ff}
 .nft-actions{display:flex;gap:6px}.buy{flex:1;border:0;border-radius:9px;padding:8px 4px;background:linear-gradient(110deg,#9c83ff,#7861dc);font-size:10px;font-weight:800}.heart{width:32px;border:1px solid var(--line);border-radius:9px;background:#1c2230;font-size:14px;color:#aeb8cb}.heart.on{color:#ff7895;border-color:#713c52;background:#321c2a}
 .empty{padding:30px 10px;text-align:center;color:var(--muted);font-size:12px;grid-column:1/-1}
-.bottom{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#0d111b;border-top:1px solid #202738}
+.bottom{position:relative;z-index:1;flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));background:#0d111b;border-top:1px solid #202738}
 .nav{border:0;background:none;color:#758096;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;padding:4px 0}.nav .ico{font-size:18px;line-height:20px}.nav.active{color:#c6b9ff}.nav.active .ico{filter:drop-shadow(0 0 7px #9b7cff80)}
 .list{display:flex;flex-direction:column;gap:8px;margin-top:14px}.trade{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:#111622}.trade-art{width:42px;height:42px;border-radius:11px;background:#292343;display:grid;place-items:center;font-size:22px;flex:none}.trade-info{min-width:0;flex:1}.trade-info b{display:block;font-size:12px}.trade-info span{font-size:10px;color:var(--muted)}.trade-price{text-align:right;font-size:12px;font-weight:800}.positive{color:#63dfb3}.negative{color:#ff8299}
 .profile-card{padding:18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,#1d2033,#111722);text-align:center;margin:12px 0}.avatar{width:66px;height:66px;margin:0 auto 10px;border-radius:22px;display:grid;place-items:center;font-size:30px;background:linear-gradient(135deg,#9b7cff,#4f9db0);box-shadow:0 8px 25px #8a70ff30}.profile-card h2{font-size:17px;margin:0 0 4px}.profile-card p{font-size:11px;color:var(--muted);margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:12px 7px;border-radius:13px;border:1px solid var(--line);background:#111622;text-align:center}.stat b{display:block;font-size:16px}.stat span{font-size:9px;color:var(--muted)}
@@ -69,7 +67,7 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.8px;margin:7px 0 5px}
 
 /* TONVERSE phone home screen */
 .phone.home-mode .topbar,.phone.home-mode main,.phone.home-mode .bottom{display:none}
-.home-screen{display:none;flex:1;min-height:0;padding:28px 22px 24px;background:radial-gradient(ellipse at 50% 5%,#3b3566 0,#191b32 48%,#101522 100%);flex-direction:column}
+.home-screen{display:none;flex:1;min-height:0;padding:28px 22px 24px;background:transparent;flex-direction:column;position:relative;z-index:1}
 .phone.home-mode .home-screen{display:flex}
 .home-date{font-size:13px;color:#c9c6e8;text-align:center;margin-top:12px}
 .home-clock{font-size:48px;font-weight:300;letter-spacing:-2px;text-align:center;margin-top:2px;color:#fff}
@@ -91,12 +89,9 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.8px;margin:7px 0 5px}
 </style>
 </head>
 <body>
-<div class="glow"></div>
 <div class="phone home-mode">
-  <div class="screen">
-    <div class="noise"></div>
-    <div class="reflection"></div>
-    <div class="island"></div>
+  <div class="band b1"></div><div class="wall-pill"></div><div class="band b2"></div><div class="band b3"></div><div class="band b4"></div><div class="band b5"></div>
+  <div class="island"></div>
   <div class="status"><span>9:41</span><span class="status-right">● <span>◖</span> ▰</span></div>
   <section class="home-screen" id="home-screen">
     <div class="home-date">ПОНЕДЕЛЬНИК, 30 НОЯБРЯ</div>
@@ -157,8 +152,6 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.8px;margin:7px 0 5px}
   </nav>
   <div class="modal-back" id="modal"><div class="sheet"><div class="sheet-top"><h2 id="modalTitle">NFT</h2><button class="x" id="closeModal">✕</button></div><div class="sheet-art" id="modalArt">💎</div><div class="eyebrow" id="modalCollection">COLLECTION</div><p id="modalDesc"></p><div class="sheet-price" id="modalPrice"></div><button class="wide" id="confirmBuy">Купить в демо</button></div></div>
   <div class="toast" id="toast"></div>
-    <div class="home-bar"></div>
-  </div>
 </div>
 <script>
 const items=[
