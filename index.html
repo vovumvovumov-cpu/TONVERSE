@@ -54,12 +54,48 @@ h1{font-size:25px;line-height:1.12;letter-spacing:-.8px;margin:7px 0 5px}
 @keyframes rise{from{transform:translateY(20px);opacity:.5}to{transform:none;opacity:1}}
 @media(max-height:620px){.phone{min-height:0;height:calc(100dvh - 12px);border-radius:24px}.status{height:27px}.topbar{padding-top:7px;padding-bottom:8px}.hero{padding:12px;margin-bottom:10px}.art{height:88px}}
 @media(min-width:600px){.phone{height:min(844px,calc(100dvh - 40px))}}
+
+/* TONVERSE phone home screen */
+.phone.home-mode .topbar,.phone.home-mode main,.phone.home-mode .bottom{display:none}
+.home-screen{display:none;flex:1;min-height:0;padding:28px 22px 24px;background:radial-gradient(ellipse at 50% 5%,#3b3566 0,#191b32 48%,#101522 100%);flex-direction:column}
+.phone.home-mode .home-screen{display:flex}
+.home-date{font-size:13px;color:#c9c6e8;text-align:center;margin-top:12px}
+.home-clock{font-size:48px;font-weight:300;letter-spacing:-2px;text-align:center;margin-top:2px;color:#fff}
+.home-greeting{text-align:center;font-size:11px;color:#aeb4ca;margin-top:3px}
+.home-apps{display:grid;grid-template-columns:repeat(2,76px);justify-content:center;gap:30px;margin-top:68px}
+.home-app{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;color:#f5f7fb}
+.app-icon{width:62px;height:62px;border-radius:19px;display:grid;place-items:center;font-size:30px;box-shadow:0 8px 22px #0005;border:1px solid #ffffff25}
+.app-icon.mrkt{background:linear-gradient(145deg,#a88cff,#5743a6)}
+.app-icon.pain{background:linear-gradient(145deg,#56dbc6,#167d88)}
+.home-dock{margin-top:auto;border:1px solid #ffffff18;background:#ffffff12;border-radius:23px;padding:13px;text-align:center;color:#aeb4ca;font-size:10px}
+.app-home{border:1px solid #343b50;background:#171d2b;color:#cfc6ff;border-radius:9px;padding:6px 9px;font-size:10px}
+#pain-screen{display:none;position:absolute;inset:34px 0 0;z-index:8;background:radial-gradient(ellipse at 50% 0%,#203c4a,#090b12 65%);padding:24px 20px}
+#pain-screen.show{display:block}
+.pain-head{display:flex;justify-content:space-between;align-items:center}
+.pain-logo{font-size:24px;font-weight:900}.pain-logo span{color:#5eead4}
+.pain-card{margin-top:25px;padding:18px;border:1px solid #28515a;background:#10252c;border-radius:18px}
+.pain-card h2{margin:7px 0;font-size:20px}.pain-card p{font-size:12px;color:#a9bac2;line-height:1.5}
+@media(max-height:620px){.home-apps{margin-top:35px}}
 </style>
 </head>
 <body>
-<div class="phone">
+<div class="phone home-mode">
   <div class="status"><span>9:41</span><span class="status-right">● <span>◖</span> ▰</span></div>
-  <header class="topbar"><div class="brand">MRKT<span>.</span></div><div class="network">TON · TEST MODE</div></header>
+  <section class="home-screen" id="home-screen">
+    <div class="home-date">ПОНЕДЕЛЬНИК, 30 НОЯБРЯ</div>
+    <div class="home-clock">9:41</div>
+    <div class="home-greeting">TONVERSE · твой игровой телефон</div>
+    <div class="home-apps">
+      <button class="home-app" id="open-mrkt"><span class="app-icon mrkt">◈</span><span>MRKT</span></button>
+      <button class="home-app" id="open-pain"><span class="app-icon pain">⚡</span><span>Ton Pain</span></button>
+    </div>
+    <div class="home-dock">TONVERSE</div>
+  </section>
+  <section id="pain-screen">
+    <div class="pain-head"><div class="pain-logo">TON <span>PAIN</span></div><button class="app-home" id="pain-home">⌂ На главный экран</button></div>
+    <div class="pain-card"><div class="eyebrow">Приложение</div><h2>Ton Pain</h2><p>Здесь будут задания и активности TONVERSE. Сейчас это отдельное приложение на главном экране.</p></div>
+  </section>
+  <header class="topbar"><button class="app-home" id="mrkt-home">⌂ Домой</button><div class="brand">MRKT<span>.</span></div><div class="network">TON · TEST MODE</div></header>
   <main>
     <section class="page active" id="market">
       <div class="eyebrow">Цифровой рынок</div><h1>Открывай. Собирай.<br>Торгуй.</h1>
@@ -149,6 +185,10 @@ $("confirmBuy").addEventListener("click",()=>{
 });
 document.querySelectorAll("[data-toggle]").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("on")));
 renderMarket();renderHistory();renderProfile();
+$("open-mrkt").addEventListener("click",()=>{document.querySelector(".phone").classList.remove("home-mode");$("pain-screen").classList.remove("show")});
+$("open-pain").addEventListener("click",()=>{$("pain-screen").classList.add("show")});
+$("pain-home").addEventListener("click",()=>{$("pain-screen").classList.remove("show")});
+$("mrkt-home").addEventListener("click",()=>{document.querySelector(".phone").classList.add("home-mode");$("pain-screen").classList.remove("show")});
 </script>
 </body>
 </html>
